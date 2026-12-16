@@ -1,1 +1,1 @@
-# KONAK-QC-Android
+# KONAK-QC
