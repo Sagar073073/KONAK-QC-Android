@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>KONAK QC — Ankura Homes</title>
+<style>
+  :root {
+    --obsidian: #0B0D12;
+    --obsidian-2: #151923;
+    --gold: #D4AF37;
+    --gold-light: #F3D36B;
+    --gold-soft: #FDF8E7;
+    --bg: #F3F5F8;
+    --card: #FFFFFF;
+    --border: #E6EAF0;
+    --text: #0F172A;
+    --muted: #64748B;
+    --green: #059669;
+    --green-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --red: #E11D48;
+    --red-soft: #FFF1F2;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+    --radius: 16px;
+    --nav-h: 66px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    overscroll-behavior-y: none;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+  /* Flipkart-style Sticky Obsidian Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 40;
+    background: linear-gradient(180deg, #07080B 0%, #111520 100%);
+    color: #fff;
+    padding: 10px 14px 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    object-fit: cover; border: 1.5px solid rgba(212,175,55,0.65);
+    background: #000; flex-shrink: 0;
+  }
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; color: #fff; line-height: 1.15; }
+  .brand-title span { color: var(--gold-light); }
+  .brand-sub { font-size: 11px; color: #94A3B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212,175,55,0.14);
+    border: 1px solid rgba(212,175,55,0.45);
+    color: var(--gold-light);
+    border-radius: 999px; padding: 6px 11px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .sync-pill:active { transform: scale(0.96); }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+  .sync-pill.syncing .sync-dot { background: var(--gold-light); animation: pulse 0.9s infinite; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+    color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .icon-btn:active { background: rgba(255,255,255,0.18); }
+
+  /* Flipkart-style Search Bar */
+  .search-wrap {
+    position: relative; display: flex; align-items: center;
+    background: #FFFFFF; border-radius: 12px; padding: 0 12px; height: 42px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+  }
+  .search-wrap svg { color: #64748B; flex-shrink: 0; }
+  .search-input {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 13.5px; color: var(--text); padding: 0 8px; height: 100%;
+  }
+  .search-clear {
+    display: none; background: #E2E8F0; color: #334155; border: none;
+    width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 700;
+    align-items: center; justify-content: center; cursor: pointer;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  /* Instagram-style Horizontal Story / Quick-Access Strip */
+  .story-strip {
+    display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px 10px;
+    background: #FFFFFF; border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .story-strip::-webkit-scrollbar { display: none; }
+  .story-item {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    min-width: 62px; cursor: pointer; flex-shrink: 0;
+  }
+  .story-ring {
+    width: 54px; height: 54px; border-radius: 50%; padding: 2.5px;
+    background: linear-gradient(135deg, #D4AF37 0%, #F3D36B 50%, #997B1E 100%);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.14s ease;
+  }
+  .story-item:active .story-ring { transform: scale(0.92); }
+  .story-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: #0F131D; color: var(--gold-light);
+    border: 2px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .story-label { font-size: 11px; font-weight: 600; color: #334155; text-align: center; white-space: nowrap; }
+
+  /* Main Views */
+  .page { display: none; padding: 12px 14px 20px; animation: fadeIn 0.18s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* Hero Banner (Flipkart Deal / Luxury Card) */
+  .hero-card {
+    background: linear-gradient(135deg, #0D1017 0%, #1B2233 65%, #2B2412 100%);
+    color: #fff; border-radius: 18px; padding: 16px;
+    border: 1px solid rgba(212,175,55,0.35);
+    box-shadow: 0 8px 22px rgba(11,13,18,0.16);
+    margin-bottom: 12px; position: relative; overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(212,175,55,0.18); color: var(--gold-light);
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 4px 9px; border-radius: 999px; text-transform: uppercase;
+  }
+  .hero-main { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; gap: 10px; }
+  .hero-val { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1.1; }
+  .hero-val small { font-size: 13px; font-weight: 600; color: var(--gold-light); margin-left: 3px; }
+  .hero-sub { font-size: 12px; color: #CBD5E1; margin-top: 4px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .hero-stat-lbl { font-size: 10.5px; color: #94A3B8; }
+  .hero-stat-val { font-size: 14px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .hero-stat-val.gold { color: var(--gold-light); }
+
+  /* 2x2 KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); cursor: pointer;
+  }
+  .kpi-card:active { transform: scale(0.98); background: #FAFBFD; }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .kpi-ico {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kpi-val { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.1; }
+  .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+  .kpi-chip { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+
+  /* Section Header */
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 14px 0 9px;
+  }
+  .sec-title { font-size: 15px; font-weight: 800; color: var(--text); }
+  .sec-link { font-size: 12px; font-weight: 700; color: #B48B1E; background: none; border: none; cursor: pointer; padding: 4px; }
+
+  /* Quick Action 4-Tile Grid */
+  .action-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .action-tile {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 11px 6px; text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .action-tile:active { transform: scale(0.95); }
+  .action-tile span { font-size: 11px; font-weight: 700; color: #1E293B; line-height: 1.2; }
+
+  /* Cards & Feeds */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px; margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .feed-item {
+    display: flex; align-items: flex-start; gap: 11px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+    padding: 12px; margin-bottom: 9px;
+  }
+  .feed-avatar {
+    min-width: 44px; height: 44px; border-radius: 12px;
+    background: #0F131D; color: var(--gold-light);
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    padding: 0 5px; text-align: center;
+  }
+  .feed-body { flex: 1; min-width: 0; }
+  .feed-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .feed-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .feed-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: #F1F5F9; color: #334155;
+  }
+  .pill.gold { background: var(--gold-soft); color: #8A6914; }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  .pill.blue { background: var(--blue-soft); color: var(--blue); }
+  .feed-right { text-align: right; flex-shrink: 0; }
+  .feed-qty { font-size: 15px; font-weight: 800; color: var(--text); }
+  .feed-unit { font-size: 10.5px; color: var(--muted); }
+
+  /* Filter Chips Bar */
+  .chip-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; padding: 7px 13px; border-radius: 999px;
+    border: 1px solid var(--border); background: #fff;
+    font-size: 12px; font-weight: 700; color: #475569; cursor: pointer;
+  }
+  .chip.active { background: var(--obsidian); color: var(--gold-light); border-color: var(--obsidian); }
+
+  /* 64 Villas Flipkart Grid */
+  .villa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .villa-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 11px 9px; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .villa-card.has-data { border-color: rgba(212,175,55,0.65); background: linear-gradient(180deg, #FFFFFF 0%, #FFFCF2 100%); }
+  .villa-card:active { transform: scale(0.96); }
+  .villa-num { font-size: 14px; font-weight: 800; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
+  .villa-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; }
+  .villa-card.has-data .villa-dot { background: var(--green); }
+  .villa-stat { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .villa-stat b { color: var(--text); }
+
+  /* Bar Chart */
+  .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 118px; padding-top: 14px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .bar-fill {
+    width: 100%; max-width: 24px; border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, #D4AF37 0%, #8F6F16 100%);
+    min-height: 4px; transition: height 0.3s ease;
+  }
+  .bar-fill.cur { background: linear-gradient(180deg, #10B981 0%, #047857 100%); }
+  .bar-lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+  .bar-val { font-size: 9px; font-weight: 700; color: #334155; }
+
+  /* Material Folder Cards */
+  .mat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+  .mat-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; cursor: pointer;
+  }
+  .mat-card:active { transform: scale(0.97); }
+  .mat-name { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .mat-meta { font-size: 11px; color: var(--muted); }
+
+  /* Fixed Instagram/Flipkart 5-Tab Bottom Navigation */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h); z-index: 50;
+    background: #FFFFFF; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -4px 16px rgba(15,23,42,0.06);
+  }
+  .nav-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: none; border: none; color: #64748B; font-size: 10.5px; font-weight: 700;
+    cursor: pointer; height: 100%; padding: 0;
+  }
+  .nav-btn.active { color: var(--obsidian); }
+  .nav-btn.active svg { color: #B48B1E; stroke-width: 2.4; }
+  .nav-fab-wrap { display: flex; align-items: center; justify-content: center; }
+  .nav-fab {
+    width: 48px; height: 48px; border-radius: 16px;
+    background: linear-gradient(135deg, #D4AF37 0%, #B38A1D 100%);
+    color: #0B0D12; border: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(212,175,55,0.42);
+    cursor: pointer;
+  }
+  .nav-fab:active { transform: scale(0.92); }
+
+  /* Bottom Sheet Modal */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(11,13,18,0.58); display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet-panel {
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: #FFFFFF; border-radius: 24px 24px 0 0;
+    padding: 12px 16px 26px;
+    box-shadow: 0 -10px 32px rgba(0,0,0,0.25);
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(36px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-handle { width: 42px; height: 4.5px; border-radius: 99px; background: #CBD5E1; margin: 0 auto 12px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .sheet-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .close-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: none; background: #F1F5F9;
+    color: #334155; font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Forms */
+  .form-row { margin-bottom: 11px; }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .form-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  .form-ctrl {
+    width: 100%; height: 42px; border: 1.5px solid #CBD5E1; border-radius: 11px;
+    padding: 0 11px; font-size: 13.5px; color: var(--text); background: #fff; outline: none;
+  }
+  .form-ctrl:focus { border-color: var(--gold); }
+  textarea.form-ctrl { height: 74px; padding: 9px 11px; resize: none; }
+  .btn-primary {
+    width: 100%; height: 46px; border: none; border-radius: 13px;
+    background: linear-gradient(135deg, #0B0D12 0%, #1F2636 100%);
+    color: var(--gold-light); font-size: 14px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { opacity: 0.9; transform: scale(0.99); }
+  .btn-gold {
+    width: 100%; height: 44px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #D4AF37 0%, #B38A1D 100%);
+    color: #0B0D12; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-outline {
+    width: 100%; height: 42px; border: 1.5px solid var(--border); border-radius: 12px;
+    background: #fff; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+
+  /* Add Menu Tiles */
+  .add-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px; border-radius: 15px; border: 1px solid var(--border);
+    background: #F8FAFC; margin-bottom: 10px; cursor: pointer;
+  }
+  .add-option:active { background: var(--gold-soft); border-color: var(--gold); }
+  .add-ico {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: var(--obsidian); color: var(--gold-light);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translateY(20px);
+    background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; z-index: 120;
+    transition: all 0.22s ease; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .empty-box { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+  <!-- TOP APP BAR -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-row">
+        <img src="konak_logo.png" alt="KONAK" class="brand-logo" />
+        <div style="min-width:0">
+          <div class="brand-title">KONAK <span>QC</span></div>
+          <div class="brand-sub" id="syncStatusSub">Ankura Homes · Phase 1 (64 Villas)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="sync-pill" id="btnSyncTop" onclick="syncAllSheets(true)">
+          <span class="sync-dot"></span>
+          <span id="syncBtnTxt">Sync</span>
+        </button>
+        <button class="icon-btn" title="Open Live Google Sheet" onclick="openExternalUrl(POUR_SHEET_URL)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="globalSearch" class="search-input" type="search" placeholder="Search Villa 1-64, Pour Card, Contractor, Work..." oninput="onSearchInput(this.value)" />
+      <button id="btnClearSearch" class="search-clear" onclick="clearSearch()">×</button>
+    </div>
+  </header>
+
+  <!-- INSTAGRAM-STYLE STORY / QUICK-ACCESS STRIP -->
+  <div class="story-strip">
+    <div class="story-item" onclick="switchTab('villas')">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></div></div>
+      <div class="story-label">64 Villas</div>
+    </div>
+    <div class="story-item" onclick="switchTab('pours')">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div></div>
+      <div class="story-label">Pour Cards</div>
+    </div>
+    <div class="story-item" onclick="openMoreSub('materials')">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div></div>
+      <div class="story-label">Materials</div>
+    </div>
+    <div class="story-item" onclick="openMoreSub('checklists')">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div>
+      <div class="story-label">Checklists</div>
+    </div>
+    <div class="story-item" onclick="openForm('qc')">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+      <div class="story-label">Log QC</div>
+    </div>
+    <div class="story-item" onclick="shareSummary()">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div></div>
+      <div class="story-label">Share</div>
+    </div>
+    <div class="story-item" onclick="openMoreSub('sheets')">
+      <div class="story-ring"><div class="story-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div></div>
+      <div class="story-label">Sheets</div>
+    </div>
+  </div>
+
+  <!-- SEARCH RESULTS OVERLAY PAGE -->
+  <section id="page-search" class="page">
+    <div class="sec-head">
+      <div class="sec-title" id="searchHeading">Search Results</div>
+      <button class="sec-link" onclick="clearSearch()">Close</button>
+    </div>
+    <div id="searchResultsList"></div>
+  </section>
+
+  <!-- TAB 1: HOME -->
+  <section id="page-home" class="page active">
+    <div class="hero-card">
+      <div class="hero-badge">● Live Linked to Google Sheets</div>
+      <div class="hero-main">
+        <div>
+          <div class="hero-val" id="heroYtdPour">7,511.48<small>Cum</small></div>
+          <div class="hero-sub">2026 Total Concrete Poured · KONAK Phase 1</div>
+        </div>
+        <button class="sync-pill" onclick="switchTab('pours')">View All →</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-lbl">Dec 2026 Pours</div>
+          <div class="hero-stat-val gold" id="heroDecQty">148.50 Cum</div>
+        </div>
+        <div>
+          <div class="hero-stat-lbl">Dec Pour Cards</div>
+          <div class="hero-stat-val" id="heroDecCount">41 Cards</div>
+        </div>
+        <div>
+          <div class="hero-stat-lbl">Signed Checklists</div>
+          <div class="hero-stat-val" id="heroChecklists">39 Signed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" onclick="switchTab('villas')">
+        <div class="kpi-top">
+          <div class="kpi-ico" style="background:var(--gold-soft);color:#9A7615"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></div>
+          <span class="kpi-chip" style="background:var(--green-soft);color:var(--green)">Phase 1</span>
+        </div>
+        <div class="kpi-val" id="kpiActiveVillas">0 / 64</div>
+        <div class="kpi-lbl">Active Villas with Data</div>
+      </div>
+      <div class="kpi-card" onclick="openMoreSub('checklists')">
+        <div class="kpi-top">
+          <div class="kpi-ico" style="background:var(--blue-soft);color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <span class="kpi-chip" style="background:var(--blue-soft);color:var(--blue)">QC</span>
+        </div>
+        <div class="kpi-val" id="kpiQcCount">39</div>
+        <div class="kpi-lbl">Checklists & Site Logs</div>
+      </div>
+      <div class="kpi-card" onclick="openMoreSub('materials')">
+        <div class="kpi-top">
+          <div class="kpi-ico" style="background:var(--green-soft);color:var(--green)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <span class="kpi-chip" style="background:var(--green-soft);color:var(--green)" id="kpiMatRate">10 Folders</span>
+        </div>
+        <div class="kpi-val" id="kpiMatCount">0</div>
+        <div class="kpi-lbl">Material Inward Logs</div>
+      </div>
+      <div class="kpi-card" onclick="openMoreSub('qc')">
+        <div class="kpi-top">
+          <div class="kpi-ico" style="background:var(--red-soft);color:var(--red)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <span class="kpi-chip" style="background:var(--amber-soft);color:var(--amber)">Open</span>
+        </div>
+        <div class="kpi-val" id="kpiOpenIssues">0</div>
+        <div class="kpi-lbl">Pending Rect. & Snags</div>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <div class="action-tile" onclick="openForm('qc')">
+        <div class="kpi-ico" style="background:#0F131D;color:var(--gold-light)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <span>Log QC</span>
+      </div>
+      <div class="action-tile" onclick="openForm('material')">
+        <div class="kpi-ico" style="background:#0F131D;color:var(--gold-light)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <span>Material</span>
+      </div>
+      <div class="action-tile" onclick="openForm('pour')">
+        <div class="kpi-ico" style="background:#0F131D;color:var(--gold-light)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+        <span>Add Pour</span>
+      </div>
+      <div class="action-tile" onclick="openExternalUrl(MASTER_SHEET_URL)">
+        <div class="kpi-ico" style="background:#0F131D;color:var(--gold-light)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+        <span>Open Sheet</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin:0 0 4px">
+        <div class="sec-title">2026 Monthly Concrete Trend (Cum)</div>
+        <span class="pill gold">Live Sheet</span>
+      </div>
+      <div class="chart-bars" id="homeChartBars"></div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">Recent Pour Cards (Dec 2026)</div>
+      <button class="sec-link" onclick="switchTab('pours')">See All →</button>
+    </div>
+    <div id="homeRecentFeed"></div>
+  </section>
+
+  <!-- TAB 2: VILLAS (64 VILLAS GRID) -->
+  <section id="page-villas" class="page">
+    <div class="sec-head" style="margin-top:2px">
+      <div class="sec-title">KONAK Phase 1 · 64 Villas</div>
+      <span class="pill gold" id="villaCountBadge">64 Villas</span>
+    </div>
+    <div class="chip-row" id="villaFilterChips">
+      <button class="chip active" onclick="setVillaFilter('all', this)">All 64</button>
+      <button class="chip" onclick="setVillaFilter('active', this)">With Data</button>
+      <button class="chip" onclick="setVillaFilter('pours', this)">Has Pours</button>
+      <button class="chip" onclick="setVillaFilter('checklists', this)">Checklists</button>
+      <button class="chip" onclick="setVillaFilter('issues', this)">Open Issues</button>
+    </div>
+    <div class="villa-grid" id="villaGrid"></div>
+  </section>
+
+  <!-- TAB 3: POUR CARDS (LIVE GOOGLE SHEET) -->
+  <section id="page-pours" class="page">
+    <div class="card" style="background:linear-gradient(135deg,#0B0D12,#1B2233);color:#fff;border-color:rgba(212,175,55,0.4)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div>
+          <div style="font-size:11px;color:var(--gold-light);font-weight:700;text-transform:uppercase">Live Pour Card Sheet</div>
+          <div style="font-size:22px;font-weight:800;margin-top:2px" id="pourTabTotal">148.50 Cum</div>
+          <div style="font-size:11.5px;color:#CBD5E1" id="pourTabMeta">DEC-2026 · 41 Pour Cards</div>
+        </div>
+        <button class="sync-pill" onclick="syncPourMonth(selectedPourMonth, true)">↻ Refresh</button>
+      </div>
+      <div class="feed-tags" id="pourGradePills" style="margin-top:10px"></div>
+    </div>
+
+    <div class="chip-row" id="pourMonthChips"></div>
+    <div id="pourCardsList"></div>
+  </section>
+
+  <!-- TAB 4: MORE (MATERIALS, CHECKLISTS, QC LOGS, SHEETS) -->
+  <section id="page-more" class="page">
+    <div class="chip-row" id="moreSubChips">
+      <button class="chip active" data-sub="materials" onclick="openMoreSub('materials')">Materials (10)</button>
+      <button class="chip" data-sub="checklists" onclick="openMoreSub('checklists')">Signed Checklists</button>
+      <button class="chip" data-sub="qc" onclick="openMoreSub('qc')">QC Register</button>
+      <button class="chip" data-sub="sheets" onclick="openMoreSub('sheets')">Google Sheets</button>
+    </div>
+
+    <div id="more-materials">
+      <div class="sec-head" style="margin-top:4px">
+        <div class="sec-title">Material QC Folders</div>
+        <button class="sec-link" onclick="openForm('material')">+ Log Delivery</button>
+      </div>
+      <div class="mat-grid" id="materialFoldersGrid"></div>
+      <div class="sec-head"><div class="sec-title">Recent Material Logs</div></div>
+      <div id="materialLogsList"></div>
+    </div>
+
+    <div id="more-checklists" style="display:none">
+      <div class="sec-head" style="margin-top:4px">
+        <div class="sec-title">Signed Checklists Register</div>
+        <button class="sec-link" onclick="openExternalUrl(CHECKLIST_SHEET_URL)">Open Sheet ↗</button>
+      </div>
+      <div id="checklistsList"></div>
+    </div>
+
+    <div id="more-qc" style="display:none">
+      <div class="sec-head" style="margin-top:4px">
+        <div class="sec-title">Site QC Register</div>
+        <button class="sec-link" onclick="openForm('qc')">+ New QC Entry</button>
+      </div>
+      <div id="qcRegisterList"></div>
+    </div>
+
+    <div id="more-sheets" style="display:none">
+      <div class="card">
+        <div class="sec-title" style="margin-bottom:6px">Linked Google Sheets</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px" id="lastSyncInfo">Auto-syncs live concrete pour cards from Google Sheets on launch.</div>
+        <button class="btn-gold" style="margin-bottom:9px" onclick="syncAllSheets(true)">↻ Sync All Linked Sheets Now</button>
+        <div style="display:grid;gap:8px">
+          <button class="btn-outline" onclick="openExternalUrl(POUR_SHEET_URL)">📊 Open Concrete Pour Card Sheet ↗</button>
+          <button class="btn-outline" onclick="openExternalUrl(MASTER_SHEET_URL)">📋 Open Site QC Master Sheet ↗</button>
+          <button class="btn-outline" onclick="openExternalUrl(CHECKLIST_SHEET_URL)">✅ Open Signed Checklist Sheet ↗</button>
+          <button class="btn-outline" onclick="shareSummary()">📤 Share Daily Summary (WhatsApp)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" style="margin-bottom:4px">2-Way Live Write Sync (Apps Script)</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">
+          Paste your deployed Google Apps Script Web App URL (<code>/exec</code>) from <code>google-apps-script/Code.gs</code> so every new QC entry, material log, and pour card saves directly to your Google Sheet.
+        </div>
+        <div class="form-row">
+          <label class="form-lbl">Apps Script Web App URL</label>
+          <input id="appsScriptUrlInput" class="form-ctrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <button class="btn-primary" onclick="saveAppsScriptUrl()">Save Sync URL</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-TAB BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" id="nav-villas" onclick="switchTab('villas')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Villas</span>
+    </button>
+    <div class="nav-fab-wrap">
+      <button class="nav-fab" onclick="openAddSheet()" aria-label="Add Entry">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+    <button class="nav-btn" id="nav-pours" onclick="switchTab('pours')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span>Pours</span>
+    </button>
+    <button class="nav-btn" id="nav-more" onclick="switchTab('more')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/><path d="M4 6h16M4 18h16"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- BOTTOM SHEET: ADD PICKER -->
+  <div class="sheet-backdrop" id="sheetAdd" onclick="backdropClose(event, 'sheetAdd')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">Quick Add to KONAK QC</div>
+        <button class="close-btn" onclick="closeSheet('sheetAdd')">×</button>
+      </div>
+      <div class="add-option" onclick="closeSheet('sheetAdd'); openForm('qc')">
+        <div class="add-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div><div class="feed-title">Log Site QC Entry</div><div class="feed-meta">Checklists, rectifications, snags, NCR & debit notes</div></div>
+      </div>
+      <div class="add-option" onclick="closeSheet('sheetAdd'); openForm('material')">
+        <div class="add-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div><div class="feed-title">Log Material Inward QC</div><div class="feed-meta">Bricks, AAC, RMC, Steel, Cement, Sand, Tiles, MEP</div></div>
+      </div>
+      <div class="add-option" onclick="closeSheet('sheetAdd'); openForm('pour')">
+        <div class="add-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+        <div><div class="feed-title">Add Concrete Pour Card</div><div class="feed-meta">Villa casting record (M-10, M-20, M-25, M-25 WPC)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: VILLA DETAIL -->
+  <div class="sheet-backdrop" id="sheetVilla" onclick="backdropClose(event, 'sheetVilla')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title" id="villaSheetTitle">Villa 1</div>
+        <button class="close-btn" onclick="closeSheet('sheetVilla')">×</button>
+      </div>
+      <div id="villaSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: FORMS (QC / MATERIAL / POUR) -->
+  <div class="sheet-backdrop" id="sheetForm" onclick="backdropClose(event, 'sheetForm')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title" id="formSheetTitle">Log Entry</div>
+        <button class="close-btn" onclick="closeSheet('sheetForm')">×</button>
+      </div>
+      <div id="formSheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+<script>
+const POUR_SHEET_ID = "1KtW8WZ5nnJvVBoiWpt1OJXUplH0fckXvP7GKBc_ZPsY";
+const MASTER_SHEET_ID = "1nLUgoBwD9RPNh3o_h3FfuGnAMV9tLJWzyQYLGVYXBbI";
+const CHECKLIST_SHEET_ID = "11XC3og9OIlHNFoAXxYxNjORZsdFcooNQa8jrbPBQ2eo";
+
+const POUR_SHEET_URL = "https://docs.google.com/spreadsheets/d/" + POUR_SHEET_ID + "/edit?usp=sharing";
+const MASTER_SHEET_URL = "https://docs.google.com/spreadsheets/d/" + MASTER_SHEET_ID + "/edit";
+const CHECKLIST_SHEET_URL = "https://docs.google.com/spreadsheets/d/" + CHECKLIST_SHEET_ID + "/edit";
+
+const MONTH_TABS_2026 = [
+  { key: "2026-12", label: "Dec 26", tab: "DEC-2026" },
+  { key: "2026-11", label: "Nov 26", tab: "NOV-2026" },
+  { key: "2026-10", label: "Oct 26", tab: "OCT-2026" },
+  { key: "2026-09", label: "Sep 26", tab: "SEP-2026" },
+  { key: "2026-08", label: "Aug 26", tab: "Aug-2026" },
+  { key: "2026-07", label: "Jul 26", tab: "July -2026" },
+  { key: "2026-06", label: "Jun 26", tab: "June-2026" },
+  { key: "2026-05", label: "May 26", tab: "May-2026" },
+  { key: "2026-04", label: "Apr 26", tab: "APR-2026" },
+  { key: "2026-03", label: "Mar 26", tab: "MAR-2026" },
+  { key: "2026-02", label: "Feb 26", tab: "FEB-2026" },
+  { key: "2026-01", label: "Jan 26", tab: "JAN-2026" }
+];
+
+const MATERIAL_FOLDERS = [
+  "Red Brick", "AAC Blocks", "RMC Concrete", "TMT Steel", "Cement",
+  "River/M-Sand", "Coarse Aggregates", "Waterproofing", "Tiles & Granite", "MEP"
+];
+
+const SEED_POURS_DEC = [{"id": "pc-dec-1", "pcNo": "1", "date": "2026-12-01", "month": "2026-12", "location": "V-51", "structure": "Head Room Columns", "type": "RCC", "grade": "M-25", "qty": 1.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-2", "pcNo": "2", "date": "2026-12-01", "month": "2026-12", "location": "V-53", "structure": "Head Room Columns", "type": "RCC", "grade": "M-25", "qty": 1.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-3", "pcNo": "3", "date": "2026-12-01", "month": "2026-12", "location": "V-50&51", "structure": "Compound Wall Footing", "type": "PCC", "grade": "M-10", "qty": 2.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-4", "pcNo": "4", "date": "2026-12-01", "month": "2026-12", "location": "V-50&55", "structure": "Compound Wall Footing", "type": "PCC", "grade": "M-10", "qty": 2.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-5", "pcNo": "5", "date": "2026-12-03", "month": "2026-12", "location": "V-01", "structure": "North Side Compound Wall Pedestals", "type": "RCC", "grade": "M-25", "qty": 0.3, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-6", "pcNo": "6", "date": "2026-12-03", "month": "2026-12", "location": "V-28&29", "structure": "Compound Wall Columns", "type": "RCC", "grade": "M-25", "qty": 0.7, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-7", "pcNo": "7", "date": "2026-12-03", "month": "2026-12", "location": "V-22", "structure": "Compound Wall Foootings 1No", "type": "RCC", "grade": "M-25", "qty": 0.3, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-8", "pcNo": "8", "date": "2026-12-03", "month": "2026-12", "location": "V-20", "structure": "Entrance Steps PCC", "type": "PCC", "grade": "M-25", "qty": 1.7, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-9", "pcNo": "9", "date": "2026-12-03", "month": "2026-12", "location": "V-50", "structure": "Compound Wall Footing", "type": "RCC", "grade": "M-25", "qty": 5.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-10", "pcNo": "10", "date": "2026-12-04", "month": "2026-12", "location": "V-54", "structure": "Pitched Roof", "type": "RCC", "grade": "M-25 WPC", "qty": 22.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-11", "pcNo": "11", "date": "2026-12-04", "month": "2026-12", "location": "V-09", "structure": "Gazeobo PCC", "type": "PCC", "grade": "M-25 WPC", "qty": 0.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-12", "pcNo": "12", "date": "2026-12-05", "month": "2026-12", "location": "V-21&22", "structure": "Compound Wall Footing PCC", "type": "PCC", "grade": "M-10", "qty": 1.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-13", "pcNo": "13", "date": "2026-12-05", "month": "2026-12", "location": "V-08", "structure": "Gazebo Footings PCC", "type": "PCC", "grade": "M-10", "qty": 0.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-14", "pcNo": "14", "date": "2026-12-05", "month": "2026-12", "location": "V-33", "structure": "Toilets PCC", "type": "PCC", "grade": "M-10", "qty": 0.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-15", "pcNo": "15", "date": "2026-12-05", "month": "2026-12", "location": "V-07", "structure": "Sitout Steps", "type": "PCC", "grade": "M-10", "qty": 1.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-16", "pcNo": "16", "date": "2026-12-05", "month": "2026-12", "location": "V-16&30", "structure": "North Side Compound Wall Footings", "type": "PCC", "grade": "M-10", "qty": 3.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-17", "pcNo": "17", "date": "2026-12-05", "month": "2026-12", "location": "V-22&23", "structure": "Compound Wall Pedestals", "type": "RCC", "grade": "M-25", "qty": 1.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-18", "pcNo": "18", "date": "2026-12-05", "month": "2026-12", "location": "V-19&27", "structure": "Compound Wall Footings", "type": "RCC", "grade": "M-25", "qty": 2.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-19", "pcNo": "19", "date": "2026-12-05", "month": "2026-12", "location": "V-22&24", "structure": "Compound Wall Footings", "type": "RCC", "grade": "M-25", "qty": 0.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-20", "pcNo": "20", "date": "2026-12-07", "month": "2026-12", "location": "V-50&56", "structure": "Compound Wall Pedestals", "type": "RCC", "grade": "M-25", "qty": 1.2, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-21", "pcNo": "21", "date": "2026-12-07", "month": "2026-12", "location": "V-20&26", "structure": "Compound Wall Footings", "type": "RCC", "grade": "M-25", "qty": 1.8, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-22", "pcNo": "22", "date": "2026-12-08", "month": "2026-12", "location": "V-08", "structure": "Gazebo Footings RCC", "type": "RCC", "grade": "M-25", "qty": 3.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-23", "pcNo": "23", "date": "2026-12-08", "month": "2026-12", "location": "V-21&22", "structure": "Compound Wall Footings", "type": "RCC", "grade": "M-25", "qty": 3.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-24", "pcNo": "24", "date": "2026-12-09", "month": "2026-12", "location": "V-46", "structure": "Pitched Roof", "type": "RCC", "grade": "M-25 WPC", "qty": 22.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-25", "pcNo": "25", "date": "2026-12-09", "month": "2026-12", "location": "V-53", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-26", "pcNo": "26", "date": "2026-12-09", "month": "2026-12", "location": "V-20", "structure": "Backside Compound Wall Footings", "type": "RCC", "grade": "M-25", "qty": 1.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-27", "pcNo": "27", "date": "2026-12-10", "month": "2026-12", "location": "V-24&25", "structure": "Middle compound wall 6 footings", "type": "RCC", "grade": "M-25", "qty": 2.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-28", "pcNo": "28", "date": "2026-12-10", "month": "2026-12", "location": "V-19&20", "structure": "Backside Pedestals", "type": "RCC", "grade": "M-25", "qty": 1.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-29", "pcNo": "29", "date": "2026-12-10", "month": "2026-12", "location": "V-18&19", "structure": "Compound wall Plinth Beam", "type": "RCC", "grade": "M-25", "qty": 5.5, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-30", "pcNo": "30", "date": "2026-12-10", "month": "2026-12", "location": "V-50", "structure": "Compound Wall Plinth Beam PCC", "type": "PCC", "grade": "M-25", "qty": 2.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-31", "pcNo": "31", "date": "2026-12-10", "month": "2026-12", "location": "V-09", "structure": "Gazebo Footing", "type": "RCC", "grade": "M-25", "qty": 2.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-32", "pcNo": "32", "date": "2026-12-12", "month": "2026-12", "location": "V-45", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-33", "pcNo": "33", "date": "2026-12-12", "month": "2026-12", "location": "V-46", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-34", "pcNo": "34", "date": "2026-12-12", "month": "2026-12", "location": "V-47", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-35", "pcNo": "35", "date": "2026-12-12", "month": "2026-12", "location": "V-48", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-36", "pcNo": "36", "date": "2026-12-12", "month": "2026-12", "location": "V-51", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-37", "pcNo": "37", "date": "2026-12-12", "month": "2026-12", "location": "V-54", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-38", "pcNo": "38", "date": "2026-12-12", "month": "2026-12", "location": "V-55", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-39", "pcNo": "39", "date": "2026-12-12", "month": "2026-12", "location": "V-56", "structure": "Head Room Slab", "type": "RCC", "grade": "M-25", "qty": 6.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-40", "pcNo": "40", "date": "2026-12-12", "month": "2026-12", "location": "V-08", "structure": "Gazebo Pedestals", "type": "RCC", "grade": "M-25", "qty": 0.0, "contractor": "CONNECT", "remark": ""}, {"id": "pc-dec-41", "pcNo": "41", "date": "2026-12-12", "month": "2026-12", "location": "V-09", "structure": "Gazebo Pedestals", "type": "RCC", "grade": "M-25", "qty": 0.0, "contractor": "CONNECT", "remark": ""}];
+const SEED_ABSTRACT_2026 = {"2026-01": 1029.0, "2026-02": 916.5, "2026-03": 577.0, "2026-04": 629.0, "2026-05": 220.48, "2026-06": 1574.0, "2026-07": 621.0, "2026-08": 704.5, "2026-09": 396.0, "2026-10": 395.5, "2026-11": 300.0, "2026-12": 148.5};
+const SEED_CHECKLISTS = [{"no": 1, "date": "2026-10-10", "villa": "V-44", "work": "Structural Fabrication and Roofing", "contractor": "Basima", "file": "v44,57,62 fabrication and tiles checking checklist.pdf"}, {"no": 2, "date": "2026-10-10", "villa": "V-57", "work": "Structural Fabrication and Roofing", "contractor": "Basima", "file": "v44,57,62 fabrication and tiles checking checklist.pdf"}, {"no": 3, "date": "2026-10-10", "villa": "V-62", "work": "Structural Fabrication and Roofing", "contractor": "Basima", "file": "v44,57,62 fabrication and tiles checking checklist.pdf"}, {"no": 4, "date": "2026-10-13", "villa": "V-53", "work": "GF Slab", "contractor": "Kanvi Infra", "file": "pravi-kanvi.pdf"}, {"no": 5, "date": "2026-10-13", "villa": "V-55", "work": "FF Slab", "contractor": "Kanvi Infra", "file": "pravi-kanvi.pdf"}, {"no": 6, "date": "2026-10-13", "villa": "V-61", "work": "FF Slab", "contractor": "Kanvi Infra", "file": "pravi-kanvi.pdf"}, {"no": 7, "date": "2026-10-13", "villa": "V-05", "work": "Pitched Roof", "contractor": "Kanvi Infra", "file": "pravi-kanvi.pdf"}, {"no": 8, "date": "2026-10-13", "villa": "V-47", "work": "FF Slab", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 9, "date": "2026-10-13", "villa": "V-64", "work": "FF Slab", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 10, "date": "2026-10-13", "villa": "V-17", "work": "Pitched Roof", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 11, "date": "2026-10-13", "villa": "V-28", "work": "Pitched Roof", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 12, "date": "2026-10-13", "villa": "V-59", "work": "Pitched Roof", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 13, "date": "2026-10-13", "villa": "V-64", "work": "Pitched Roof", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 14, "date": "2026-10-13", "villa": "V-17", "work": "Head Room", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 15, "date": "2026-10-13", "villa": "V-29", "work": "Head Room", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 16, "date": "2026-10-13", "villa": "V-44", "work": "Head Room", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 17, "date": "2026-10-13", "villa": "V-57", "work": "Head Room", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 18, "date": "2026-10-13", "villa": "V-48", "work": "FF Slab", "contractor": "Kanvi Infra", "file": "kanvi bill 13-10-2026.pdf"}, {"no": 19, "date": "2026-10-28", "villa": "V-27", "work": "Pitched Roof Waterproofing", "contractor": "SLV Venkateswara Waterproofing", "file": "sri lakshmi Venkateshwara enterprises (1).pdf"}, {"no": 20, "date": "2026-10-28", "villa": "V-44", "work": "Pitched Roof Waterproofing", "contractor": "SLV Venkateswara Waterproofing", "file": "sri lakshmi Venkateshwara enterprises (1).pdf"}, {"no": 21, "date": "2026-10-28", "villa": "V-63", "work": "Pitched Roof Waterproofing", "contractor": "SLV Venkateswara Waterproofing", "file": "sri lakshmi Venkateshwara enterprises (1).pdf"}, {"no": 22, "date": "2026-10-28", "villa": "V-58", "work": "Pitched Roof Waterproofing", "contractor": "SLV Venkateswara Waterproofing", "file": "sri lakshmi Venkateshwara enterprises (1).pdf"}, {"no": 23, "date": "2026-10-28", "villa": "V-19", "work": "Bathroom Tiling", "contractor": "Mobin", "file": "DocScanner Oct 28, 2026 9-29 AM.pdf"}, {"no": 24, "date": "2026-10-28", "villa": "V-27", "work": "Pitched Roof Tiling", "contractor": "Basima", "file": "DocScanner Oct 28, 2026 9-34 AM.pdf"}, {"no": 25, "date": "2026-10-28", "villa": "V-58", "work": "Pitched Roof Tiling", "contractor": "Basima", "file": "DocScanner Oct 28, 2026 9-34 AM.pdf"}, {"no": 26, "date": "2026-10-28", "villa": "V-63", "work": "Pitched Roof Tiling", "contractor": "Basima", "file": "DocScanner Oct 28, 2026 9-34 AM.pdf"}, {"no": 27, "date": "2026-10-28", "villa": "V-54", "work": "FF Slab & Columns", "contractor": "Kanvi Infra", "file": "DocScanner Oct 28, 2026 9-38 AM.pdf"}, {"no": 28, "date": "2026-10-28", "villa": "V-56", "work": "FF Slab & Columns", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 29, "date": "2026-10-28", "villa": "V-45", "work": "FF Slab & Columns", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 30, "date": "2026-10-28", "villa": "V-18", "work": "Head Room Slab", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 31, "date": "2026-10-28", "villa": "V-27", "work": "Head Room Slab", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 32, "date": "2026-10-28", "villa": "V-28", "work": "Head Room Slab", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 33, "date": "2026-10-28", "villa": "V-52", "work": "Head Room Slab", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 34, "date": "2026-10-28", "villa": "V-58", "work": "Head Room Slab", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 35, "date": "2026-10-28", "villa": "V-63", "work": "Head Room Slab", "contractor": "Kanvi Infra", "file": "kanvi bill.pdf"}, {"no": 36, "date": "2026-10-28", "villa": "V-20", "work": "Flooring & Granite, Bathroom Tiles", "contractor": "Sanvi", "file": "sanvi ramakanth tiles.pdf"}, {"no": 37, "date": "2026-10-28", "villa": "V-21", "work": "Flooring & Granite", "contractor": "Sanvi", "file": "sanvi ramakanth tiles.pdf"}, {"no": 38, "date": "2026-10-28", "villa": "V-12", "work": "Bathroom Tiling", "contractor": "Sanvi", "file": "sanvi ramakanth tiles.pdf"}, {"no": 39, "date": "2026-10-28", "villa": "V-04", "work": "Bathroom Tiling", "contractor": "Sanvi", "file": "sanvi ramakanth tiles.pdf"}];
+
+const STORE = {
+  poursByMonth: "konak_v2_pours_by_month",
+  abstract2026: "konak_v2_abstract_2026",
+  qcEntries: "konak_v2_qc_entries",
+  materials: "konak_v2_materials",
+  scriptUrl: "konak_v2_apps_script_url",
+  lastSync: "konak_v2_last_sync"
+};
+
+let state = {
+  tab: "home",
+  moreSub: "materials",
+  villaFilter: "all",
+  selectedPourMonth: "2026-12",
+  poursByMonth: loadJson(STORE.poursByMonth, { "2026-12": SEED_POURS_DEC }),
+  abstract2026: loadJson(STORE.abstract2026, SEED_ABSTRACT_2026),
+  qcEntries: loadJson(STORE.qcEntries, []),
+  materials: loadJson(STORE.materials, []),
+  checklists: SEED_CHECKLISTS,
+  appsScriptUrl: localStorage.getItem(STORE.scriptUrl) || "",
+  lastSync: localStorage.getItem(STORE.lastSync) || "Synced from Google Sheet"
+};
+
+function loadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) { return fallback; }
+}
+function saveState() {
+  localStorage.setItem(STORE.poursByMonth, JSON.stringify(state.poursByMonth));
+  localStorage.setItem(STORE.abstract2026, JSON.stringify(state.abstract2026));
+  localStorage.setItem(STORE.qcEntries, JSON.stringify(state.qcEntries));
+  localStorage.setItem(STORE.materials, JSON.stringify(state.materials));
+}
+
+/* Native Android HTTP Bridge (CORS-free Google Sheets Sync) */
+const bridgePending = {};
+window.__onAndroidBridge = function(id, ok, status, b64) {
+  const cb = bridgePending[id];
+  if (!cb) return;
+  delete bridgePending[id];
+  try {
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const text = new TextDecoder("utf-8").decode(bytes);
+    cb.resolve({ ok: !!ok, status, text });
+  } catch (e) {
+    cb.resolve({ ok: false, status, text: String(e) });
+  }
+};
+
+function nativeGet(url) {
+  if (window.AndroidBridge && window.AndroidBridge.fetchUrl) {
+    return new Promise(resolve => {
+      const id = "cb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      bridgePending[id] = { resolve };
+      window.AndroidBridge.fetchUrl(url, id);
+    });
+  }
+  return fetch(url).then(async r => ({ ok: r.ok, status: r.status, text: await r.text() }))
+                   .catch(e => ({ ok: false, status: 0, text: String(e) }));
+}
+
+function nativePostJson(url, payload) {
+  const body = JSON.stringify(payload);
+  if (window.AndroidBridge && window.AndroidBridge.postJson) {
+    return new Promise(resolve => {
+      const id = "cb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      bridgePending[id] = { resolve };
+      window.AndroidBridge.postJson(url, body, id);
+    });
+  }
+  return fetch(url, { method: "POST", body }).then(async r => ({ ok: r.ok, status: r.status, text: await r.text() }))
+                                            .catch(e => ({ ok: false, status: 0, text: String(e) }));
+}
+
+function openExternalUrl(url) {
+  if (window.AndroidBridge && window.AndroidBridge.openExternal) {
+    window.AndroidBridge.openExternal(url);
+  } else {
+    window.open(url, "_blank");
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastBox");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* CSV Parser */
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cell += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { cell += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(cell); cell = ""; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && next === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else { cell += ch; }
+    }
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function normDate(d) {
+  const s = (d || "").trim().replace(/\//g, "-");
+  const p = s.split("-");
+  if (p.length === 3 && p[2].length === 4) {
+    return p[2] + "-" + p[1].padStart(2, "0") + "-" + p[0].padStart(2, "0");
+  }
+  return s;
+}
+
+function parsePourSheetRows(csvText, monthKey) {
+  const rows = parseCsv(csvText);
+  let curDate = monthKey + "-01";
+  const out = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const pc = (r[0] || "").trim();
+    const dt = (r[1] || "").trim();
+    const loc = (r[2] || "").trim();
+    const struct = (r[3] || "").trim();
+    const typ = ((r[4] || "").trim()) || "RCC";
+    if (dt) curDate = normDate(dt);
+    if (/^\d+$/.test(pc) && loc) {
+      let grade = "", qty = 0;
+      const gmap = [["M-10",5],["M-20",6],["M-20 SC",7],["M-25",8],["M-25 WPC",9]];
+      for (const [gn, gi] of gmap) {
+        const v = parseFloat((r[gi] || "").trim());
+        if (!isNaN(v) && v > 0) { grade = gn; qty = Math.round(v * 100) / 100; break; }
+      }
+      if (!qty) {
+        for (const qi of [10, 11]) {
+          const v = parseFloat((r[qi] || "").trim());
+          if (!isNaN(v) && v > 0) { qty = Math.round(v * 100) / 100; break; }
+        }
+      }
+      out.push({
+        id: "pc-" + monthKey + "-" + pc,
+        pcNo: pc, date: curDate, month: monthKey,
+        location: loc, structure: struct, type: typ,
+        grade: grade || "M-25", qty: qty,
+        contractor: ((r[13] || "").trim()) || "CONNECT",
+        remark: (r[14] || "").trim()
+      });
+    }
+  }
+  return out;
+}
+
+async function syncPourMonth(monthKey, notify) {
+  const meta = MONTH_TABS_2026.find(m => m.key === monthKey);
+  if (!meta) return false;
+  const pill = document.getElementById("btnSyncTop");
+  pill.classList.add("syncing");
+  document.getElementById("syncBtnTxt").textContent = "Syncing";
+  const url = "https://docs.google.com/spreadsheets/d/" + POUR_SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(meta.tab);
+  const res = await nativeGet(url);
+  pill.classList.remove("syncing");
+  document.getElementById("syncBtnTxt").textContent = "Sync";
+
+  if (res.ok && res.text && !res.text.trim().startsWith("<!")) {
+    const parsed = parsePourSheetRows(res.text, monthKey);
+    if (parsed.length > 0) {
+      // Preserve any locally added pour cards for this month
+      const localOnly = (state.poursByMonth[monthKey] || []).filter(p => String(p.id).startsWith("local-"));
+      state.poursByMonth[monthKey] = [...localOnly, ...parsed];
+      const monthSum = Math.round(state.poursByMonth[monthKey].reduce((a, b) => a + (Number(b.qty) || 0), 0) * 100) / 100;
+      state.abstract2026[monthKey] = monthSum;
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.lastSync = "Synced live at " + nowStr;
+      localStorage.setItem(STORE.lastSync, state.lastSync);
+      saveState();
+      renderAll();
+      if (notify) showToast("Synced " + parsed.length + " pour cards (" + monthSum.toFixed(2) + " Cum)");
+      return true;
+    }
+  }
+  if (notify) showToast("Offline mode · showing cached Google Sheet data");
+  return false;
+}
+
+async function syncAllSheets(notify) {
+  const ok = await syncPourMonth(state.selectedPourMonth, false);
+  // Also pull from Apps Script if configured
+  if (state.appsScriptUrl) {
+    const r = await nativeGet(state.appsScriptUrl);
+    if (r.ok) {
+      try {
+        const data = JSON.parse(r.text);
+        if (data.ok && Array.isArray(data.qcEntries) && data.qcEntries.length) {
+          state.qcEntries = data.qcEntries.map((row, idx) => ({
+            id: "sheet-qc-" + idx,
+            date: String(row["Date"] || "").slice(0, 10),
+            villa: row["Villa Folder"] || "",
+            stage: row["Stage"] || "",
+            trade: row["Trade"] || "",
+            contractor: row["Contractor"] || "",
+            activity: row["Activity"] || "",
+            checklistsRaised: Number(row["Checklists Raised"] || 0),
+            checklistsDone: Number(row["Checklists Done"] || 0),
+            rectRaised: Number(row["Rect. Raised"] || 0),
+            rectified: Number(row["Rectified"] || 0),
+            snagsRaised: Number(row["Snags Raised"] || 0),
+            snagsClosed: Number(row["Snags Closed"] || 0),
+            ncrRaised: Number(row["NCR Raised"] || 0),
+            debitValue: Number(row["Debit Value (INR)"] || 0),
+            remarks: row["Remarks"] || ""
+          }));
+        }
+        if (data.ok && Array.isArray(data.materials) && data.materials.length) {
+          state.materials = data.materials.map((row, idx) => ({
+            id: "sheet-mat-" + idx,
+            date: String(row["Date"] || "").slice(0, 10),
+            folder: row["Material Folder"] || "General",
+            challan: row["Challan No."] || "",
+            name: row["Material Name"] || "",
+            supplier: row["Supplier"] || "",
+            qtyUnit: row["Qty & Unit"] || "",
+            result: row["Result (PASS/FAIL)"] || "PASS",
+            remarks: row["Remarks"] || ""
+          }));
+        }
+        saveState();
+        renderAll();
+      } catch (_) {}
+    }
+  }
+  if (notify) {
+    showToast(ok ? "Live Google Sheets synced!" : "Using cached data (check internet)");
+  }
+}
+
+/* Helpers */
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function extractVillaNums(loc) {
+  const text = String(loc || "").toUpperCase();
+  const nums = new Set();
+  const m = text.match(/V[-\s]*(\d{1,2})(?:\s*[&,\/]\s*(\d{1,2}))*/g);
+  if (m) {
+    m.forEach(seg => {
+      const digits = seg.match(/\d{1,2}/g) || [];
+      digits.forEach(d => { const n = parseInt(d, 10); if (n >= 1 && n <= 64) nums.add(n); });
+    });
+  }
+  const m2 = text.match(/VILLA\s*(\d{1,2})/g);
+  if (m2) m2.forEach(seg => { const n = parseInt(seg.replace(/\D/g, ""), 10); if (n >= 1 && n <= 64) nums.add(n); });
+  return Array.from(nums);
+}
+
+function getAllPoursFlat() {
+  const all = [];
+  Object.keys(state.poursByMonth).forEach(mk => {
+    (state.poursByMonth[mk] || []).forEach(p => all.push(p));
+  });
+  return all;
+}
+
+function getVillaStats(vNum) {
+  const allPours = getAllPoursFlat();
+  const pours = allPours.filter(p => extractVillaNums(p.location).includes(vNum));
+  const pourQty = Math.round(pours.reduce((a, b) => a + (Number(b.qty) || 0), 0) * 100) / 100;
+  const checklists = state.checklists.filter(c => extractVillaNums(c.villa).includes(vNum));
+  const qcs = state.qcEntries.filter(q => extractVillaNums(q.villa).includes(vNum));
+  const openIssues = qcs.reduce((a, q) => a + Math.max(0, (q.rectRaised||0)-(q.rectified||0)) + Math.max(0, (q.snagsRaised||0)-(q.snagsClosed||0)), 0);
+  return { vNum, pours, pourQty, checklists, qcs, openIssues, hasData: pours.length > 0 || checklists.length > 0 || qcs.length > 0 };
+}
+
+/* Navigation */
+function switchTab(tab) {
+  state.tab = tab;
+  document.getElementById("globalSearch").value = "";
+  document.getElementById("btnClearSearch").classList.remove("show");
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const nb = document.getElementById("nav-" + tab);
+  if (nb) nb.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  renderAll();
+}
+
+function openMoreSub(sub) {
+  state.moreSub = sub;
+  if (state.tab !== "more") switchTab("more");
+  document.querySelectorAll("#moreSubChips .chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.sub === sub);
+  });
+  ["materials", "checklists", "qc", "sheets"].forEach(k => {
+    document.getElementById("more-" + k).style.display = (k === sub) ? "block" : "none";
+  });
+  renderMore();
+}
+
+function setVillaFilter(f, btn) {
+  state.villaFilter = f;
+  document.querySelectorAll("#villaFilterChips .chip").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderVillas();
+}
+
+/* Search */
+function onSearchInput(q) {
+  const val = (q || "").trim().toLowerCase();
+  document.getElementById("btnClearSearch").classList.toggle("show", val.length > 0);
+  if (!val) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + state.tab).classList.add("active");
+    return;
+  }
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-search").classList.add("active");
+
+  const html = [];
+  // Matching Villas
+  const villaMatches = [];
+  for (let i = 1; i <= 64; i++) {
+    if (("villa " + i).includes(val) || ("v-" + i).includes(val) || ("v-" + String(i).padStart(2,"0")).includes(val) || String(i) === val) {
+      villaMatches.push(i);
+    }
+  }
+  if (villaMatches.length) {
+    html.push(`<div class="sec-title" style="margin-bottom:8px">Villas (${villaMatches.length})</div><div class="villa-grid" style="margin-bottom:14px">` +
+      villaMatches.slice(0, 12).map(n => renderVillaCardHtml(getVillaStats(n))).join("") + `</div>`);
+  }
+  // Matching Pour Cards
+  const pours = getAllPoursFlat().filter(p =>
+    (p.location + " " + p.structure + " " + p.grade + " " + p.contractor + " " + p.date).toLowerCase().includes(val)
+  );
+  if (pours.length) {
+    html.push(`<div class="sec-title" style="margin-bottom:8px">Pour Cards (${pours.length})</div>` +
+      pours.slice(0, 20).map(renderPourCardHtml).join(""));
+  }
+  // Matching Checklists
+  const cl = state.checklists.filter(c =>
+    (c.villa + " " + c.work + " " + c.contractor + " " + c.date).toLowerCase().includes(val)
+  );
+  if (cl.length) {
+    html.push(`<div class="sec-title" style="margin:10px 0 8px">Signed Checklists (${cl.length})</div>` +
+      cl.slice(0, 20).map(renderChecklistCardHtml).join(""));
+  }
+  document.getElementById("searchHeading").textContent = `Results for "${q}"`;
+  document.getElementById("searchResultsList").innerHTML = html.length ? html.join("") : `<div class="empty-box">No matching villa, pour card, or checklist found.</div>`;
+}
+
+function clearSearch() {
+  document.getElementById("globalSearch").value = "";
+  onSearchInput("");
+}
+
+/* Renderers */
+function renderAll() {
+  document.getElementById("syncStatusSub").textContent = "Ankura Homes · " + state.lastSync;
+  const infoEl = document.getElementById("lastSyncInfo");
+  if (infoEl) infoEl.textContent = "Status: " + state.lastSync + " · Pour Card Sheet connected live.";
+  const scriptIn = document.getElementById("appsScriptUrlInput");
+  if (scriptIn && !scriptIn.value) scriptIn.value = state.appsScriptUrl;
+
+  renderHome();
+  if (state.tab === "villas") renderVillas();
+  if (state.tab === "pours") renderPours();
+  if (state.tab === "more") renderMore();
+}
+
+function renderHome() {
+  const ytdTotal = Object.values(state.abstract2026).reduce((a, b) => a + (Number(b) || 0), 0);
+  const decPours = state.poursByMonth["2026-12"] || [];
+  const decQty = decPours.reduce((a, b) => a + (Number(b.qty) || 0), 0);
+
+  let activeVillas = 0;
+  for (let i = 1; i <= 64; i++) { if (getVillaStats(i).hasData) activeVillas++; }
+
+  const openIssues = state.qcEntries.reduce((a, q) => a + Math.max(0, (q.rectRaised||0)-(q.rectified||0)) + Math.max(0, (q.snagsRaised||0)-(q.snagsClosed||0)), 0);
+
+  document.getElementById("heroYtdPour").innerHTML = ytdTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "<small>Cum</small>";
+  document.getElementById("heroDecQty").textContent = decQty.toFixed(2) + " Cum";
+  document.getElementById("heroDecCount").textContent = decPours.length + " Cards";
+  document.getElementById("heroChecklists").textContent = (state.checklists.length + state.qcEntries.length) + " Total";
+  document.getElementById("kpiActiveVillas").textContent = activeVillas + " / 64";
+  document.getElementById("kpiQcCount").textContent = state.checklists.length + state.qcEntries.length;
+  document.getElementById("kpiMatCount").textContent = state.materials.length;
+  document.getElementById("kpiOpenIssues").textContent = openIssues;
+
+  // Monthly Bar Chart (2026)
+  const keys = Object.keys(state.abstract2026).sort();
+  const maxVal = Math.max(...keys.map(k => Number(state.abstract2026[k]) || 0), 1);
+  const mNames = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+  document.getElementById("homeChartBars").innerHTML = keys.map((k, idx) => {
+    const v = Number(state.abstract2026[k]) || 0;
+    const pct = Math.max(5, Math.round((v / maxVal) * 86));
+    const isCur = k === "2026-12";
+    return `<div class="bar-col" onclick="state.selectedPourMonth='${k}';switchTab('pours')">
+      <div class="bar-val">${v >= 1000 ? (v/1000).toFixed(1)+'k' : Math.round(v)}</div>
+      <div class="bar-fill ${isCur ? 'cur' : ''}" style="height:${pct}%"></div>
+      <div class="bar-lbl">${mNames[idx] || k.slice(5)}</div>
+    </div>`;
+  }).join("");
+
+  // Recent 6 Pour Cards
+  const recent = [...decPours].reverse().slice(0, 6);
+  document.getElementById("homeRecentFeed").innerHTML = recent.map(renderPourCardHtml).join("");
+}
+
+function renderVillaCardHtml(st) {
+  return `<div class="villa-card ${st.hasData ? 'has-data' : ''}" onclick="openVillaDetail(${st.vNum})">
+    <div class="villa-num"><span>V-${String(st.vNum).padStart(2,"0")}</span><span class="villa-dot"></span></div>
+    <div class="villa-stat">Pour: <b>${st.pourQty.toFixed(1)}</b> m³</div>
+    <div class="villa-stat">QC: <b>${st.checklists.length + st.qcs.length}</b>${st.openIssues ? ` · <span style="color:var(--red)">${st.openIssues}!</span>` : ""}</div>
+  </div>`;
+}
+
+function renderVillas() {
+  const list = [];
+  for (let i = 1; i <= 64; i++) {
+    const st = getVillaStats(i);
+    if (state.villaFilter === "active" && !st.hasData) continue;
+    if (state.villaFilter === "pours" && st.pours.length === 0) continue;
+    if (state.villaFilter === "checklists" && st.checklists.length === 0) continue;
+    if (state.villaFilter === "issues" && st.openIssues === 0) continue;
+    list.push(st);
+  }
+  document.getElementById("villaCountBadge").textContent = list.length + " Villas";
+  document.getElementById("villaGrid").innerHTML = list.length
+    ? list.map(renderVillaCardHtml).join("")
+    : `<div class="empty-box" style="grid-column:1/-1">No villas match this filter yet.</div>`;
+}
+
+function openVillaDetail(vNum) {
+  const st = getVillaStats(vNum);
+  document.getElementById("villaSheetTitle").textContent = "Villa " + vNum + " (V-" + String(vNum).padStart(2, "0") + ")";
+  const body = [];
+  body.push(`<div class="kpi-grid" style="margin-bottom:12px">
+    <div class="card" style="margin:0"><div class="kpi-val">${st.pourQty.toFixed(2)}</div><div class="kpi-lbl">Concrete Poured (Cum)</div></div>
+    <div class="card" style="margin:0"><div class="kpi-val">${st.checklists.length + st.qcs.length}</div><div class="kpi-lbl">Checklists & QC Logs</div></div>
+  </div>`);
+  body.push(`<button class="btn-gold" style="margin-bottom:14px" onclick="closeSheet('sheetVilla'); openForm('qc', 'Villa ${vNum}')">+ Log Site QC Entry for Villa ${vNum}</button>`);
+
+  if (st.pours.length) {
+    body.push(`<div class="sec-title" style="margin-bottom:8px">Concrete Pour Cards (${st.pours.length})</div>`);
+    body.push(st.pours.map(renderPourCardHtml).join(""));
+  }
+  if (st.checklists.length) {
+    body.push(`<div class="sec-title" style="margin:12px 0 8px">Signed Checklists (${st.checklists.length})</div>`);
+    body.push(st.checklists.map(renderChecklistCardHtml).join(""));
+  }
+  if (st.qcs.length) {
+    body.push(`<div class="sec-title" style="margin:12px 0 8px">Site QC Entries (${st.qcs.length})</div>`);
+    body.push(st.qcs.map(renderQcCardHtml).join(""));
+  }
+  if (!st.hasData) {
+    body.push(`<div class="empty-box">No pours or checklists recorded for Villa ${vNum} in the loaded months yet.</div>`);
+  }
+  document.getElementById("villaSheetBody").innerHTML = body.join("");
+  openSheet("sheetVilla");
+}
+
+function renderPourCardHtml(p) {
+  const isRcc = String(p.type || "").toUpperCase() === "RCC";
+  return `<div class="feed-item">
+    <div class="feed-avatar">${esc(p.location)}</div>
+    <div class="feed-body">
+      <div class="feed-title">${esc(p.structure || "Concrete Pour")}</div>
+      <div class="feed-meta">#${esc(p.pcNo)} · ${esc(p.date)} · ${esc(p.contractor)}</div>
+      <div class="feed-tags">
+        <span class="pill ${isRcc ? 'green' : 'amber'}">${esc(p.type)}</span>
+        <span class="pill gold">${esc(p.grade)}</span>
+        ${p.remark ? `<span class="pill">${esc(p.remark)}</span>` : ""}
+      </div>
+    </div>
+    <div class="feed-right">
+      <div class="feed-qty">${Number(p.qty || 0).toFixed(2)}</div>
+      <div class="feed-unit">Cum</div>
+    </div>
+  </div>`;
+}
+
+function renderChecklistCardHtml(c) {
+  return `<div class="feed-item">
+    <div class="feed-avatar" style="background:var(--blue-soft);color:var(--blue)">${esc(c.villa)}</div>
+    <div class="feed-body">
+      <div class="feed-title">${esc(c.work)}</div>
+      <div class="feed-meta">#${c.no} · ${esc(c.date)} · ${esc(c.contractor)}</div>
+      <div class="feed-tags"><span class="pill green">Signed</span>${c.file ? `<span class="pill">${esc(c.file)}</span>` : ""}</div>
+    </div>
+  </div>`;
+}
+
+function renderQcCardHtml(q) {
+  const pend = Math.max(0, (q.rectRaised||0)-(q.rectified||0)) + Math.max(0, (q.snagsRaised||0)-(q.snagsClosed||0));
+  return `<div class="feed-item">
+    <div class="feed-avatar">${esc(q.villa)}</div>
+    <div class="feed-body">
+      <div class="feed-title">${esc(q.activity || q.stage)}</div>
+      <div class="feed-meta">${esc(q.date)} · ${esc(q.trade)} · ${esc(q.contractor)}</div>
+      <div class="feed-tags">
+        <span class="pill blue">Checklists ${q.checklistsDone||0}/${q.checklistsRaised||0}</span>
+        ${pend > 0 ? `<span class="pill red">${pend} Pending</span>` : `<span class="pill green">Closed</span>`}
+        ${q.debitValue ? `<span class="pill amber">Debit ₹${q.debitValue}</span>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPours() {
+  const mk = state.selectedPourMonth;
+  document.getElementById("pourMonthChips").innerHTML = MONTH_TABS_2026.map(m =>
+    `<button class="chip ${m.key === mk ? 'active' : ''}" onclick="selectPourMonth('${m.key}')">${m.label}</button>`
+  ).join("");
+
+  const list = state.poursByMonth[mk] || [];
+  const total = list.length ? list.reduce((a, b) => a + (Number(b.qty) || 0), 0) : (Number(state.abstract2026[mk]) || 0);
+  const meta = MONTH_TABS_2026.find(m => m.key === mk);
+  document.getElementById("pourTabTotal").textContent = total.toFixed(2) + " Cum";
+  document.getElementById("pourTabMeta").textContent = (meta ? meta.tab : mk) + " · " + (list.length ? list.length + " Pour Cards loaded" : "Tap Refresh to load rows from Google Sheet");
+
+  const byGrade = {};
+  list.forEach(p => { byGrade[p.grade] = (byGrade[p.grade] || 0) + (Number(p.qty) || 0); });
+  document.getElementById("pourGradePills").innerHTML = Object.entries(byGrade).map(([g, q]) =>
+    `<span class="pill gold">${esc(g)}: ${q.toFixed(1)} m³</span>`
+  ).join("");
+
+  document.getElementById("pourCardsList").innerHTML = list.length
+    ? [...list].reverse().map(renderPourCardHtml).join("")
+    : `<div class="card empty-box">
+        <div style="font-weight:700;color:var(--text);margin-bottom:6px">Monthly Total: ${total.toFixed(2)} Cum</div>
+        <div style="margin-bottom:12px">Tap below to pull all individual pour cards for ${meta ? meta.tab : mk} live from Google Sheets.</div>
+        <button class="btn-gold" onclick="syncPourMonth('${mk}', true)">↻ Load ${meta ? meta.tab : mk} from Google Sheet</button>
+      </div>`;
+}
+
+function selectPourMonth(mk) {
+  state.selectedPourMonth = mk;
+  renderPours();
+  if (!state.poursByMonth[mk] || !state.poursByMonth[mk].length) {
+    syncPourMonth(mk, true);
+  }
+}
+
+function renderMore() {
+  // Materials
+  document.getElementById("materialFoldersGrid").innerHTML = MATERIAL_FOLDERS.map(name => {
+    const items = state.materials.filter(m => m.folder === name);
+    const pass = items.filter(m => m.result === "PASS").length;
+    const fail = items.filter(m => m.result === "FAIL").length;
+    return `<div class="mat-card" onclick="openForm('material', '', '${name}')">
+      <div class="mat-name">${esc(name)}</div>
+      <div class="mat-meta">${items.length} logs · <span style="color:var(--green)">${pass} Pass</span>${fail ? ` · <span style="color:var(--red)">${fail} Fail</span>` : ""}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("materialLogsList").innerHTML = state.materials.length
+    ? [...state.materials].reverse().map(m => `<div class="feed-item">
+        <div class="feed-avatar" style="background:${m.result==='PASS'?'var(--green-soft)':'var(--red-soft)'};color:${m.result==='PASS'?'var(--green)':'var(--red)'}">${esc(m.result)}</div>
+        <div class="feed-body">
+          <div class="feed-title">${esc(m.folder)} — ${esc(m.name || m.qtyUnit)}</div>
+          <div class="feed-meta">${esc(m.date)} · ${esc(m.supplier)} · Challan ${esc(m.challan || '-')}</div>
+          ${m.remarks ? `<div class="feed-meta">${esc(m.remarks)}</div>` : ""}
+        </div>
+      </div>`).join("")
+    : `<div class="empty-box">No material deliveries logged yet. Tap any folder above to log inward QC.</div>`;
+
+  // Signed Checklists
+  document.getElementById("checklistsList").innerHTML = state.checklists.map(renderChecklistCardHtml).join("");
+
+  // QC Register
+  document.getElementById("qcRegisterList").innerHTML = state.qcEntries.length
+    ? [...state.qcEntries].reverse().map(renderQcCardHtml).join("")
+    : `<div class="empty-box">No new site QC entries logged yet. Tap the gold <b>+</b> button to add one.</div>`;
+}
+
+/* Bottom Sheets & Forms */
+function openSheet(id) { document.getElementById(id).classList.add("open"); }
+function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+function backdropClose(e, id) { if (e.target.id === id) closeSheet(id); }
+function openAddSheet() { openSheet("sheetAdd"); }
+
+function openForm(type, preVilla, preFolder) {
+  const today = new Date().toISOString().slice(0, 10);
+  const titleEl = document.getElementById("formSheetTitle");
+  const bodyEl = document.getElementById("formSheetBody");
+
+  const villaOpts = Array.from({ length: 64 }, (_, i) => {
+    const v = "Villa " + (i + 1);
+    return `<option value="${v}" ${preVilla === v ? 'selected' : ''}>${v} (V-${String(i+1).padStart(2,'0')})</option>`;
+  }).join("");
+
+  if (type === "qc") {
+    titleEl.textContent = "Log Site QC Entry";
+    bodyEl.innerHTML = `<form onsubmit="submitQcForm(event)">
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Date</label><input class="form-ctrl" name="date" type="date" value="${today}" required /></div>
+        <div class="form-row"><label class="form-lbl">Villa</label><select class="form-ctrl" name="villa">${villaOpts}</select></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Stage</label><select class="form-ctrl" name="stage"><option>RCC / Structure</option><option>Brickwork & Plaster</option><option>Waterproofing</option><option>Tiling & Granite</option><option>Painting & Finishing</option><option>MEP</option></select></div>
+        <div class="form-row"><label class="form-lbl">Contractor</label><input class="form-ctrl" name="contractor" placeholder="e.g. Kanvi Infra" required /></div>
+      </div>
+      <div class="form-row"><label class="form-lbl">Activity / Work Description</label><input class="form-ctrl" name="activity" placeholder="e.g. FF Slab checking, Bathroom tiling" required /></div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Checklists Done</label><input class="form-ctrl" name="checklistsDone" type="number" min="0" value="1" /></div>
+        <div class="form-row"><label class="form-lbl">Rect. Points Raised</label><input class="form-ctrl" name="rectRaised" type="number" min="0" value="0" /></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Snags Raised</label><input class="form-ctrl" name="snagsRaised" type="number" min="0" value="0" /></div>
+        <div class="form-row"><label class="form-lbl">Debit Value (₹)</label><input class="form-ctrl" name="debitValue" type="number" min="0" value="0" /></div>
+      </div>
+      <div class="form-row"><label class="form-lbl">Remarks</label><textarea class="form-ctrl" name="remarks" placeholder="Site observation or rectification note..."></textarea></div>
+      <button class="btn-primary" type="submit">Save QC Entry & Sync</button>
+    </form>`;
+  } else if (type === "material") {
+    titleEl.textContent = "Log Material Inward QC";
+    const fOpts = MATERIAL_FOLDERS.map(f => `<option value="${f}" ${preFolder === f ? 'selected' : ''}>${f}</option>`).join("");
+    bodyEl.innerHTML = `<form onsubmit="submitMaterialForm(event)">
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Date</label><input class="form-ctrl" name="date" type="date" value="${today}" required /></div>
+        <div class="form-row"><label class="form-lbl">Material Folder</label><select class="form-ctrl" name="folder">${fOpts}</select></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Challan / DC No.</label><input class="form-ctrl" name="challan" placeholder="DC-1024" /></div>
+        <div class="form-row"><label class="form-lbl">Qty & Unit</label><input class="form-ctrl" name="qtyUnit" placeholder="e.g. 12 MT / 250 Bags" required /></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Supplier</label><input class="form-ctrl" name="supplier" placeholder="Supplier / Plant" required /></div>
+        <div class="form-row"><label class="form-lbl">QC Result</label><select class="form-ctrl" name="result"><option value="PASS">PASS</option><option value="FAIL">FAIL</option></select></div>
+      </div>
+      <div class="form-row"><label class="form-lbl">Remarks / Test Notes</label><textarea class="form-ctrl" name="remarks" placeholder="Slump, cube test, dimension check..."></textarea></div>
+      <button class="btn-primary" type="submit">Save Material QC & Sync</button>
+    </form>`;
+  } else {
+    titleEl.textContent = "Add Concrete Pour Card";
+    bodyEl.innerHTML = `<form onsubmit="submitPourForm(event)">
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Date</label><input class="form-ctrl" name="date" type="date" value="${today}" required /></div>
+        <div class="form-row"><label class="form-lbl">Location / Villa</label><input class="form-ctrl" name="location" placeholder="e.g. V-54 or V-21&22" required /></div>
+      </div>
+      <div class="form-row"><label class="form-lbl">Structure Details</label><input class="form-ctrl" name="structure" placeholder="e.g. Head Room Slab, Compound Wall" required /></div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Type</label><select class="form-ctrl" name="type"><option>RCC</option><option>PCC</option></select></div>
+        <div class="form-row"><label class="form-lbl">Grade</label><select class="form-ctrl" name="grade"><option>M-25</option><option>M-25 WPC</option><option>M-10</option><option>M-20</option><option>M-20 SC</option></select></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row"><label class="form-lbl">Qty (Cum)</label><input class="form-ctrl" name="qty" type="number" step="0.05" min="0.1" placeholder="6.00" required /></div>
+        <div class="form-row"><label class="form-lbl">Contractor / RMC</label><input class="form-ctrl" name="contractor" value="CONNECT" required /></div>
+      </div>
+      <div class="form-row"><label class="form-lbl">Remark</label><input class="form-ctrl" name="remark" placeholder="Optional cube casting / slump note" /></div>
+      <button class="btn-primary" type="submit">Save Pour Card & Sync</button>
+    </form>`;
+  }
+  openSheet("sheetForm");
+}
+
+async function pushToSheetIfConfigured(type, data) {
+  if (!state.appsScriptUrl) return false;
+  const res = await nativePostJson(state.appsScriptUrl, { type, data });
+  return res.ok;
+}
+
+async function submitQcForm(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const entry = {
+    id: "local-qc-" + Date.now(),
+    date: fd.get("date"), villa: fd.get("villa"), stage: fd.get("stage"),
+    trade: fd.get("stage"), contractor: fd.get("contractor"), activity: fd.get("activity"),
+    checklistsRaised: Number(fd.get("checklistsDone") || 0),
+    checklistsDone: Number(fd.get("checklistsDone") || 0),
+    rectRaised: Number(fd.get("rectRaised") || 0), rectified: 0,
+    snagsRaised: Number(fd.get("snagsRaised") || 0), snagsClosed: 0,
+    debitValue: Number(fd.get("debitValue") || 0),
+    remarks: fd.get("remarks") || ""
+  };
+  state.qcEntries.push(entry);
+  saveState();
+  closeSheet("sheetForm");
+  renderAll();
+  const pushed = await pushToSheetIfConfigured("qc", entry);
+  showToast(pushed ? "Saved & pushed to Google Sheet!" : "Saved on device (connect Apps Script for 2-way write)");
+}
+
+async function submitMaterialForm(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const entry = {
+    id: "local-mat-" + Date.now(),
+    date: fd.get("date"), folder: fd.get("folder"), challan: fd.get("challan"),
+    name: fd.get("qtyUnit"), supplier: fd.get("supplier"), qtyUnit: fd.get("qtyUnit"),
+    result: fd.get("result"), remarks: fd.get("remarks") || ""
+  };
+  state.materials.push(entry);
+  saveState();
+  closeSheet("sheetForm");
+  renderAll();
+  const pushed = await pushToSheetIfConfigured("material", entry);
+  showToast(pushed ? "Material saved & pushed to Google Sheet!" : "Material saved on device");
+}
+
+async function submitPourForm(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const dt = fd.get("date");
+  const mk = String(dt).slice(0, 7);
+  const list = state.poursByMonth[mk] || [];
+  const entry = {
+    id: "local-pc-" + Date.now(),
+    pcNo: String(list.length + 1),
+    date: dt, month: mk,
+    location: fd.get("location"), structure: fd.get("structure"),
+    type: fd.get("type"), grade: fd.get("grade"),
+    qty: parseFloat(fd.get("qty")) || 0,
+    contractor: fd.get("contractor"), remark: fd.get("remark") || ""
+  };
+  if (!state.poursByMonth[mk]) state.poursByMonth[mk] = [];
+  state.poursByMonth[mk].push(entry);
+  state.abstract2026[mk] = Math.round(state.poursByMonth[mk].reduce((a, b) => a + (Number(b.qty) || 0), 0) * 100) / 100;
+  saveState();
+  closeSheet("sheetForm");
+  renderAll();
+  const pushed = await pushToSheetIfConfigured("pour", entry);
+  showToast(pushed ? "Pour card saved & pushed to Google Sheet!" : "Pour card saved on device");
+}
+
+function saveAppsScriptUrl() {
+  const val = (document.getElementById("appsScriptUrlInput").value || "").trim();
+  state.appsScriptUrl = val;
+  localStorage.setItem(STORE.scriptUrl, val);
+  showToast(val ? "2-Way Sync URL saved!" : "Sync URL cleared");
+  if (val) syncAllSheets(true);
+}
+
+function shareSummary() {
+  const ytd = Object.values(state.abstract2026).reduce((a, b) => a + (Number(b) || 0), 0);
+  const dec = state.poursByMonth["2026-12"] || [];
+  const decQty = dec.reduce((a, b) => a + (Number(b.qty) || 0), 0);
+  const text = [
+    "KONAK Phase 1 (64 Villas) — Site QC Summary",
+    "M/S Ankura Homes",
+    "-----------------------------",
+    "2026 YTD Concrete: " + ytd.toFixed(2) + " Cum",
+    "Dec 2026 Concrete: " + decQty.toFixed(2) + " Cum (" + dec.length + " Pour Cards)",
+    "Signed Checklists: " + state.checklists.length,
+    "App QC Logs: " + state.qcEntries.length,
+    "Material Logs: " + state.materials.length,
+    "Live Sheet: " + POUR_SHEET_URL
+  ].join("\n");
+  if (window.AndroidBridge && window.AndroidBridge.shareText) {
+    window.AndroidBridge.shareText("KONAK QC Daily Summary", text);
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    showToast("Summary copied to clipboard!");
+  }
+}
+
+/* Android Hardware Back Handler */
+window.handleAndroidBack = function() {
+  for (const id of ["sheetForm", "sheetVilla", "sheetAdd"]) {
+    if (document.getElementById(id).classList.contains("open")) {
+      closeSheet(id);
+      return "handled";
+    }
+  }
+  if (document.getElementById("globalSearch").value.trim()) {
+    clearSearch();
+    return "handled";
+  }
+  if (state.tab !== "home") {
+    switchTab("home");
+    return "handled";
+  }
+  return "exit";
+};
+
+/* Boot */
+renderAll();
+if (window.AndroidBridge && window.AndroidBridge.onAppReady) {
+  window.AndroidBridge.onAppReady();
+}
+// Auto-sync live Google Sheet on launch
+setTimeout(() => syncAllSheets(false), 600);
+</script>
+</body>
+</html>
